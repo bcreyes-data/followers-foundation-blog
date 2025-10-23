@@ -1,0 +1,80 @@
+/* src/styles/global.css */
+
+/* --- CSS Variables for Theming --- */
+:root {
+    /* Colors */
+    --color-primary: #2C3E50; /* Dark Blue/Grey for main elements (e.g., header, links) */
+    --color-accent: #3498DB; /* Bright Blue for highlights and interactive elements */
+    --color-text: #333333; /* Dark text for excellent readability */
+    --color-heading: #2C3E50; /* Strong headings, matching primary color */
+    --color-meta-text: #7F8C8D; /* Lighter grey for dates, descriptions, etc. */
+    --color-background: #F8F8F8; /* Light grey background for the body */
+    --color-light-background: #FFFFFF; /* White for specific sections or cards */
+    --color-card-background: #FFFFFF; /* White background for post cards */
+    --color-border: #E0E0E0; /* Light grey for borders and separators */
+    --color-on-primary: #FFFFFF; /* White text to be used on primary background */
+    --color-dark-background: #2C3E50; /* Dark background for the footer */
+    --color-on-dark: #ECF0F1; /* Light text to be used on dark backgrounds */
+    --color-code-background: #ECF0F1; /* Light grey for code blocks */
+
+    /* Typography */
+    --font-family-base: 'Merriweather', serif; /* Serif font for body text, excellent for long-form reading */
+    --font-family-heading: 'Lato', sans-serif; /* Sans-serif font for headings, provides a modern contrast */
+    --font-size-base: 1.125rem; /* Base font size (18px) for comfortable reading */
+    --line-height-base: 1.7; /* Generous line height for readability */
+
+    /* Spacing */
+    --spacing-unit: 1rem; /* A base unit for consistent spacing */
+}
+
+/* --- Base Styles & Reset --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-heading);
+    color: var(--color-heading);
+    line-height: 1.3;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+p {
+    margin-bottom: 1.5rem;
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+
+a:hover, a:focus {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* --- Layout Helpers --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}

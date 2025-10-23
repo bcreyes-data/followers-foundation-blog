@@ -1,0 +1,101 @@
+---
+// src/pages/index.astro
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('posts');
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Home | A Follower's Foundation" description="Welcome to A Follower's Foundation, sharing biblical teachings and insights.">
+	<section class="hero">
+		<div class="hero-content">
+			<h1>Welcome to A Follower's Foundation</h1>
+			<p>Sharing biblical teachings and insights to help you grow in faith.</p>
+		</div>
+	</section>
+
+	<section class="latest-posts">
+		<h2>Latest Teachings</h2>
+		<ul class="post-list">
+			{sortedPosts.map((post) => (
+				<li class="post-card">
+					<a href={`/posts/${post.slug}/`}>
+						<h3 class="post-title">{post.data.title}</h3>
+						<p class="post-meta">
+							<time datetime={post.data.pubDate.toISOString()}>
+								{new Date(post.data.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+							</time>
+						</p>
+						<p class="post-description">{post.data.description}</p>
+						<span class="read-more">Read More &rarr;</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero {
+		padding: 4rem 0;
+		text-align: center;
+		margin-bottom: 3rem;
+	}
+	.hero h1 {
+		font-size: 3rem;
+		margin-bottom: 1rem;
+	}
+	.hero p {
+		font-size: 1.25rem;
+		max-width: 60ch;
+		margin: 0 auto;
+	}
+	.latest-posts h2 {
+		text-align: center;
+		margin-bottom: 2.5rem;
+		font-size: 2.5rem;
+	}
+	.post-list {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: 2rem;
+	}
+	.post-card {
+		background-color: var(--color-card-background);
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+		transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+	}
+	.post-card:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+	}
+	.post-card a {
+		display: block;
+		padding: 1.5rem;
+		color: inherit;
+		text-decoration: none;
+	}
+	.post-card .post-title {
+		font-size: 1.75rem;
+		margin-top: 0;
+		margin-bottom: 0.75rem;
+		color: var(--color-primary);
+	}
+	.post-card .post-meta {
+		font-size: 0.9rem;
+		color: var(--color-meta-text);
+		margin-bottom: 1rem;
+	}
+	.post-card .post-description {
+		margin-bottom: 1.5rem;
+	}
+	.read-more {
+		display: inline-block;
+		color: var(--color-accent);
+		font-weight: bold;
+	}
+</style>
